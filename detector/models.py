@@ -2,11 +2,12 @@ from django.db import models
 
 
 class Detection(models.Model):
-    filename    = models.CharField(max_length=255)
-    circles     = models.IntegerField(default=0)
-    message     = models.TextField()
-    result_img  = models.TextField()          # JPEG anotado em base64
-    created_at  = models.DateTimeField(auto_now_add=True)
+    filename         = models.CharField(max_length=255)
+    circles          = models.IntegerField(default=0)
+    message          = models.TextField()
+    preprocessed_img = models.TextField()   # etapa 1 — cinza+blur em base64
+    result_img       = models.TextField()   # etapa 2 — original + círculos em base64
+    created_at       = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at']
